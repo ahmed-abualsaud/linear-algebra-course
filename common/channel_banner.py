@@ -478,73 +478,26 @@ class BannerScene(Scene):
         # الشريط السفلي
         # ------------------------------------------------------
 
-        sub_ine = Text(
-            "ine learning",
-            font="Serif",
-            font_size=14,
-            color=IVORY_WHITE,
-        )
+        # كل كلمة (MACHine / MATHematics) كتلة نص واحدة (MarkupText) بدل تلات Text منفصلة:
+        # الأول: Pango بيحسب المسافات بين الحروف في فقرة واحدة فبتتوزع بانتظام.
+        # التاني: بنرسمها بحجم كبير (100) وبعدين نصغّرها (scale) — الرسم بحجم 14 مباشرة بيخلي
+        # عرض الحروف يتقرّب لبكسلات كاملة فالمسافات بتطلع غير منتظمة.
+        SUB_RENDER_SIZE = 100
+        SUB_SCALE = 14 / SUB_RENDER_SIZE
+        hex_hi = ManimColor(GOLD_LIGHT).to_hex()
+        hex_lo = ManimColor(IVORY_WHITE).to_hex()
 
-        sub_mach = Text(
-            "MACH",
-            font="Serif",
-            weight=BOLD,
-            font_size=14,
-            color=GOLD_LIGHT,
-        )
-
-        sub_mach.next_to(
-            sub_ine[0],
-            LEFT,
-            buff=0.015,
-        )
-
-        sub_mach.shift(
-            UP
-            * (
-                sub_ine[0].get_bottom()[1]
-                - sub_mach.get_bottom()[1]
+        def sub_word(prefix, rest):
+            word = MarkupText(
+                f'<b><span foreground="{hex_hi}">{prefix}</span></b>'
+                f'<span foreground="{hex_lo}">{rest}</span>',
+                font="Serif",
+                font_size=SUB_RENDER_SIZE,
             )
-        )
+            return word.scale(SUB_SCALE)
 
-        word_machine = VGroup(
-            sub_mach,
-            sub_ine,
-        )
-
-        sub_ematics = Text(
-            "ematics",
-            font="Serif",
-            font_size=14,
-            color=IVORY_WHITE,
-        )
-
-        sub_math = Text(
-            "MATH",
-            font="Serif",
-            weight=BOLD,
-            font_size=14,
-            color=GOLD_LIGHT,
-        )
-
-        sub_math.next_to(
-            sub_ematics[0],
-            LEFT,
-            buff=0.015,
-        )
-
-        sub_math.shift(
-            UP
-            * (
-                sub_ematics[0].get_bottom()[1]
-                - sub_math.get_bottom()[1]
-            )
-        )
-
-        word_mathematics = VGroup(
-            sub_math,
-            sub_ematics,
-        )
+        word_machine = sub_word("MACH", "ine learning")
+        word_mathematics = sub_word("MATH", "ematics")
 
         pipe_sep = Text(
             "|",
