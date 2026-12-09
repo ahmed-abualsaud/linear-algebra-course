@@ -1,6 +1,6 @@
 from manim import *
 from common.mobjects import mach_stick_figure, speech_bubble
-from common.palette import GOLD_LIGHT, STONE_AXIS
+from channel.palette import GOLD_LIGHT, STONE_AXIS
 
 
 def play_scene03(scene):

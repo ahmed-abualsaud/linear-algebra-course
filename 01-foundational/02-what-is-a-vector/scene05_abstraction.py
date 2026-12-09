@@ -1,6 +1,6 @@
 from manim import *
 import numpy as np
-from common.palette import (
+from channel.palette import (
     GOLD_LIGHT,
     GOLD_BRIGHT,
     GOLD_MUTED,
@@ -8,9 +8,9 @@ from common.palette import (
     COPPER_TERRA,
     IVORY_WHITE,
 )
-from common.identity import turn_on_neon, turn_off_neon
+from channel.identity import turn_on_neon, turn_off_neon
 from common.mobjects.characters import mach_mathematician
-from common.latex import mach_math_template
+from channel.latex import mach_math_template
 
 
 def play_scene05(scene):

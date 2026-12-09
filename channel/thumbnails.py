@@ -5,11 +5,11 @@
 from manim import *
 import numpy as np
 
-from common.palette import (
+from channel.palette import (
     GOLD_BRIGHT, GOLD_LIGHT, GOLD, GOLD_DARK, GOLD_MUTED,
     STONE_AXIS, STONE_DASH, COPPER_TERRA, BRONZE, IVORY_WHITE, LABEL_MUTED, TEAL,
 )
-from common.latex import mach_math_template
+from channel.latex import mach_math_template
 from common.mobjects.characters import mach_mathematician
 
 THUMB_BG = "#070503"

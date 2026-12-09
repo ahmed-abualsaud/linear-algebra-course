@@ -3,7 +3,7 @@ import os
 from manim import *
 import numpy as np
 
-from common.palette import (
+from channel.palette import (
     GOLD_LIGHT,
     GOLD_BRIGHT,
     GOLD_MUTED,
@@ -12,7 +12,7 @@ from common.palette import (
     STONE_AXIS,
     TEAL,
 )
-from common.latex import mach_math_template
+from channel.latex import mach_math_template
 from common.mobjects.card import MachCard
 from common.mobjects.fabric3d import MachFabric3D, make_window, segments_to_cubics
 from episode_06_common import (

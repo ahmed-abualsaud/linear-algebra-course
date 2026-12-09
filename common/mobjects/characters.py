@@ -6,7 +6,7 @@ MACH-MATH Avatar v2
 from manim import *
 import numpy as np
 
-from common.palette import COPPER_TERRA, GOLD_LIGHT, GOLD_BRIGHT, STONE_AXIS
+from channel.palette import COPPER_TERRA, GOLD_LIGHT, GOLD_BRIGHT, STONE_AXIS
 
 
 DARK = "#15120D"

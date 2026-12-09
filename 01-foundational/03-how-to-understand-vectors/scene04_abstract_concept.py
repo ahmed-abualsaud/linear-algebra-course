@@ -1,7 +1,7 @@
 from manim import *
 import numpy as np
 
-from common.palette import (
+from channel.palette import (
     GOLD_LIGHT,
     GOLD_BRIGHT,
     GOLD_DARK,
@@ -10,7 +10,7 @@ from common.palette import (
     COPPER_TERRA,
     IVORY_WHITE,
 )
-from common.latex import mach_math_template
+from channel.latex import mach_math_template
 from common.mobjects.card import MachCard
 from common.mobjects.characters import mach_mathematician
 from common.mobjects.vector_space import MachVectorSpace

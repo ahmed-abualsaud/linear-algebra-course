@@ -14,11 +14,21 @@ COLORS = {
 }
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
 ASSETS_PY = os.path.join(SCRIPT_DIR, "short_assets.py")
 
 
+def get_manim_cmd():
+    if subprocess.run([sys.executable, "-m", "manim", "--version"],
+                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+        return [sys.executable, "-m", "manim"]
+    known = "/home/ahmed/Projects/manim/learning/.venv/bin/manim"
+    if os.path.exists(known):
+        return [known]
+    return ["uv", "run", "--project", PROJECT_ROOT, "manim"]
+
+
 def parse_time(val):
-    """يقبل ثواني (113.5) أو MM:SS أو HH:MM:SS."""
     s = str(val).strip()
     parts = s.split(":")
     if len(parts) == 1:
@@ -52,20 +62,21 @@ def find_asset(pattern):
 
 def main():
     ap = argparse.ArgumentParser(description="ماكينة استخراج YouTube Shorts بأسلوب MACH-MATH")
-    ap.add_argument("-i", "--input", required=True, help="ملف الفيديو الأصلي (مثل part-2.mp4 أو final_episode_6.mp4)")
+    ap.add_argument("-i", "--input", required=True, help="ملف الفيديو الأصلي")
     ap.add_argument("-s", "--start", required=True, help="بداية المقطع (ثواني أو MM:SS أو HH:MM:SS)")
     grp = ap.add_mutually_exclusive_group(required=True)
     grp.add_argument("-e", "--end", help="نهاية المقطع (ثواني أو MM:SS أو HH:MM:SS)")
     grp.add_argument("-d", "--duration", help="مدة المقطع بالثواني (بديل --end)")
-    ap.add_argument("-o", "--output", default=None, help="اسم الملف الناتج (اختياري)")
+    ap.add_argument("-o", "--output", default=None, help="اسم أو مسار الملف الناتج (اختياري)")
 
     # نصوص وألوان الغلاف والختام
     ap.add_argument("--kicker", default="الجبر الخطي · MACH-MATH", help="الشارة العلوية الصغيرة")
     ap.add_argument("--title", default="", help="عنوان الجذب الرئيسي فوق الفيديو")
     ap.add_argument("--footer", default="شاهد الحلقة كاملة من الرابط بالأسفل ↙", help="النص أسفل الفيديو")
     ap.add_argument("--accent", default="copper", help="لون التمييز: copper | teal | gold | bronze | #HEX")
-    ap.add_argument("--brand", default="MACH - MATH", help="اسم القناة في شاشة الختام")
-    ap.add_argument("--outro-top", default="لو عجبتك الفكرة..", help="السطر الأول في بطاقة الختام")
+    ap.add_argument("--brand", default="MACH - MATH", help="اسم القناة تحت النقطة المضيئة")
+    ap.add_argument("--card-title", default="", help="عنوان اختياري داخل بطاقة الختام (افتراضياً بدون عنوان)")
+    ap.add_argument("--outro-top", default="لو عجبتك الفكرة ..", help="السطر الأول في بطاقة الختام")
     ap.add_argument("--outro-main", default="شاهد الحلقة كاملة الآن!", help="العنوان الرئيسي في بطاقة الختام")
     ap.add_argument("--outro-sub", default="", help="وصف أو اسم الحلقة في بطاقة الختام")
     ap.add_argument("--cta", default="اضغط على الفيديو المرتبط هنا", help="نص السهم في شاشة الختام")
@@ -74,7 +85,7 @@ def main():
     # الموسيقى
     ap.add_argument("-m", "--music", default=None, help="ملف الموسيقى الخلفية (اختياري)")
     ap.add_argument("--music-start", default="7.0", help="نقطة البداية في ملف الموسيقى (ثواني أو MM:SS)")
-    ap.add_argument("--v-low", type=float, default=0.08, help="مستوى الموسيقى وقت الكلام (خليه 0.0 لو الفيديو فيه موسيقى أصلاً)")
+    ap.add_argument("--v-low", type=float, default=0.08, help="مستوى الموسيقى وقت الكلام (0.0 لو الفيديو فيه موسيقى أصلاً)")
     ap.add_argument("--v-high", type=float, default=0.78, help="مستوى الموسيقى في شاشة الختام")
 
     args = ap.parse_args()
@@ -91,6 +102,8 @@ def main():
     if not out_path:
         stem = os.path.splitext(os.path.basename(args.input))[0]
         out_path = f"short_{stem}_{int(ss)}s.mp4"
+    if os.path.dirname(out_path):
+        os.makedirs(os.path.dirname(out_path), exist_ok=True)
 
     env = os.environ.copy()
     env.update({
@@ -99,11 +112,14 @@ def main():
         "SHORT_FOOTER": args.footer,
         "SHORT_ACCENT": accent,
         "SHORT_BRAND": args.brand,
+        "SHORT_CARD_TITLE": args.card_title,
         "SHORT_OUTRO_TOP": args.outro_top,
         "SHORT_OUTRO_MAIN": args.outro_main,
         "SHORT_OUTRO_SUB": args.outro_sub,
         "SHORT_CTA": args.cta,
     })
+
+    manim_cmd = get_manim_cmd()
 
     with tempfile.TemporaryDirectory() as tmp:
         media_dir = os.path.join(tmp, "manim")
@@ -113,7 +129,7 @@ def main():
         hook_png = None
         if need_hook:
             print("1/3 رندر عنوان الـ Short...")
-            run([sys.executable, "-m", "manim", "-s", "-t", "-qh", "--media_dir", media_dir, ASSETS_PY, "ShortHook"], env=env)
+            run(manim_cmd + ["-s", "-t", "-qh", "--media_dir", media_dir, ASSETS_PY, "ShortHook"], env=env)
             hook_png = find_asset(os.path.join(media_dir, "images", "**", "ShortHook*.png"))
 
         # 2) قص وتحويل الفيديو رأسي 1080x1920
@@ -143,10 +159,10 @@ def main():
         joined = clip_norm
         outro_dur = 0.0
 
-        # 3) شاشة الختام (اختياري)
+        # 3) شاشة الختام السريعة
         if not args.no_outro:
-            print("    رندر شاشة الختام...")
-            run([sys.executable, "-m", "manim", "-qh", "--media_dir", media_dir, ASSETS_PY, "ShortOutro"], env=env)
+            print("    رندر شاشة الختام السريعة (~1.9s)...")
+            run(manim_cmd + ["-qh", "--media_dir", media_dir, ASSETS_PY, "ShortOutro"], env=env)
             outro_raw = find_asset(os.path.join(media_dir, "videos", "**", "ShortOutro.mp4"))
             outro_dur = dur(outro_raw)
             outro_norm = os.path.join(tmp, "outro.mp4")
@@ -165,24 +181,24 @@ def main():
 
         total_dur = clip_dur + outro_dur
 
-        # 4) مكساج الموسيقى الخلفية
+        # 4) مكساج الموسيقى الخلفية بانسيابية متوافقة مع الختام السريع
         if args.music:
             if not os.path.exists(args.music):
                 sys.exit(f"ملف الموسيقى غير موجود: {args.music}")
             print("3/3 مكساج الموسيقى الخلفية...")
             bgm_ss = parse_time(args.music_start)
             if args.no_outro:
-                f0 = max(0.0, total_dur - 0.9)
-                vol_expr = f"if(lt(t,{f0:.3f}),{args.v_low},{args.v_low}*(1-(t-{f0:.3f})/0.9))"
+                f0 = max(0.0, total_dur - 0.7)
+                vol_expr = f"if(lt(t,{f0:.3f}),{args.v_low},{args.v_low}*(1-(t-{f0:.3f})/0.7))"
             else:
-                r0 = max(0.0, clip_dur - 0.3)
-                r1 = r0 + 0.6
-                f0 = max(r1, total_dur - 0.9)
+                r0 = max(0.0, clip_dur - 0.2)
+                r1 = r0 + 0.35
+                f0 = max(r1, total_dur - 0.45)
                 vol_expr = (
                     f"if(lt(t,{r0:.3f}),{args.v_low},"
-                    f"if(lt(t,{r1:.3f}),{args.v_low}+({args.v_high}-{args.v_low})*(t-{r0:.3f})/0.6,"
+                    f"if(lt(t,{r1:.3f}),{args.v_low}+({args.v_high}-{args.v_low})*(t-{r0:.3f})/0.35,"
                     f"if(lt(t,{f0:.3f}),{args.v_high},"
-                    f"{args.v_high}*(1-(t-{f0:.3f})/0.9))))"
+                    f"{args.v_high}*(1-(t-{f0:.3f})/0.45))))"
                 )
             run([
                 "ffmpeg", "-y",

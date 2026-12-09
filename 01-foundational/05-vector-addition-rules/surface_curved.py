@@ -5,10 +5,10 @@ from functools import lru_cache
 from manim import *
 import numpy as np
 
-from common.palette import GOLD_LIGHT, GOLD_BRIGHT, GOLD_MUTED, COPPER_TERRA, IVORY_WHITE, STONE_AXIS
+from channel.palette import GOLD_LIGHT, GOLD_BRIGHT, GOLD_MUTED, COPPER_TERRA, IVORY_WHITE, STONE_AXIS
 from episode_05_common import *
 try:
-    from common.palette import LABEL_MUTED
+    from channel.palette import LABEL_MUTED
 except ImportError:
     LABEL_MUTED = "#DCD6CD"
 

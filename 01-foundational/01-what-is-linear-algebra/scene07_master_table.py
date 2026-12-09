@@ -1,6 +1,6 @@
 from manim import *
 from common.mobjects.tables import MachTable
-from common.palette import (
+from channel.palette import (
     GOLD_LIGHT,
     GOLD_BRIGHT,
     GOLD_DARK,
@@ -9,7 +9,7 @@ from common.palette import (
     IVORY_WHITE,
     STONE_DASH,
 )
-from common.latex import mach_math_template
+from channel.latex import mach_math_template
 
 
 def play_scene07(scene):

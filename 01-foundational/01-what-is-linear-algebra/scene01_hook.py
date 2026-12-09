@@ -1,7 +1,7 @@
 from manim import *
-from common.portal import MachPortal
-from common.identity import turn_on_neon
-from common.palette import GOLD_LIGHT, GOLD_BRIGHT, IVORY_WHITE
+from channel.portal import MachPortal
+from channel.identity import turn_on_neon
+from channel.palette import GOLD_LIGHT, GOLD_BRIGHT, IVORY_WHITE
 
 
 def play_scene01(scene):

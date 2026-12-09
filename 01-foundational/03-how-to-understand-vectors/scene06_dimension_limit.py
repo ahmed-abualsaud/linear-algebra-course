@@ -1,7 +1,7 @@
 from manim import *
 import numpy as np
 
-from common.palette import (
+from channel.palette import (
     STONE_AXIS,
     GOLD_LIGHT,
     GOLD_BRIGHT,

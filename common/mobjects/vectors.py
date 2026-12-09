@@ -1,6 +1,6 @@
 from manim import *
 import numpy as np
-from common.palette import COPPER_TERRA  # <--- استيراد اللون المعتمد
+from channel.palette import COPPER_TERRA  # <--- استيراد اللون المعتمد
 
 
 class MachVector(VGroup):

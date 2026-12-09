@@ -8,7 +8,7 @@ import numpy as np
 
 # استيراد لوحة الألوان الخاصة بالمشروع مع توفير قيم افتراضية متطابقة في حال التشغيل المستقل
 try:
-    from common.palette import (
+    from channel.palette import (
         GOLD_BRIGHT,
         GOLD_LIGHT,
         GOLD,

@@ -14,7 +14,7 @@ common/mobjects/fabric3d.py
 from manim import *
 import numpy as np
 
-from common.palette import GOLD_LIGHT, GOLD_BRIGHT, GOLD_MUTED, GOLD_DARK, COPPER_TERRA, IVORY_WHITE
+from channel.palette import GOLD_LIGHT, GOLD_BRIGHT, GOLD_MUTED, GOLD_DARK, COPPER_TERRA, IVORY_WHITE
 
 
 # ----------------------------------------------------------------

@@ -16,7 +16,7 @@ heli.set_pose(..., scale=s) بدل heli.scale() بعد إنشاء الطائرة
 from manim import *
 import numpy as np
 
-from common.palette import COPPER_TERRA, IVORY_WHITE
+from channel.palette import COPPER_TERRA, IVORY_WHITE
 
 
 def _mix(c1, c2, t):

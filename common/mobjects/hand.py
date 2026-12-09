@@ -1,7 +1,7 @@
 from manim import *
 import numpy as np
 
-from common.palette import GOLD_LIGHT, GOLD_BRIGHT, GOLD_MUTED, GOLD_DARK, COPPER_TERRA, IVORY_WHITE
+from channel.palette import GOLD_LIGHT, GOLD_BRIGHT, GOLD_MUTED, GOLD_DARK, COPPER_TERRA, IVORY_WHITE
 
 # ==============================================================
 # كف إيد بتشاور (ثنائية الأبعاد) — تتستخدم في أي مشهد

@@ -1,8 +1,8 @@
 from manim import *
-from common.identity import turn_off_neon
-from common.latex import mach_math_template
+from channel.identity import turn_off_neon
+from channel.latex import mach_math_template
 from common.mobjects.coordinate_systems import MachNumberLine
-from common.palette import GOLD_LIGHT, STONE_AXIS, IVORY_WHITE
+from channel.palette import GOLD_LIGHT, STONE_AXIS, IVORY_WHITE
 
 
 def play_scene02(scene):

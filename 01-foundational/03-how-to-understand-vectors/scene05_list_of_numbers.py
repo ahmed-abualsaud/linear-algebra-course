@@ -1,14 +1,14 @@
 from manim import *
 import numpy as np
 
-from common.palette import (
+from channel.palette import (
     GOLD_LIGHT,
     GOLD_BRIGHT,
     GOLD_MUTED,
     COPPER_TERRA,
     IVORY_WHITE,
 )
-from common.latex import mach_math_template
+from channel.latex import mach_math_template
 from common.mobjects.card import MachCard
 from common.classroom import make_kindergarten_classroom
 

@@ -19,7 +19,7 @@ common/mobjects/time_slider.py
 from manim import *
 import numpy as np
 
-from common.palette import (
+from channel.palette import (
     GOLD_BRIGHT,
     GOLD_LIGHT,
     GOLD_MUTED,

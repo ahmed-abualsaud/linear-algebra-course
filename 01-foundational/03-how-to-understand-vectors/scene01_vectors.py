@@ -1,13 +1,13 @@
 from manim import *
 import numpy as np
 
-from common.palette import (
+from channel.palette import (
     GOLD_LIGHT,
     GOLD_DARK,
     COPPER_TERRA,
     IVORY_WHITE,
 )
-from common.latex import mach_math_template
+from channel.latex import mach_math_template
 from common.mobjects.card import MachCard
 from common.mobjects.vector_space import MachVectorSpace
 

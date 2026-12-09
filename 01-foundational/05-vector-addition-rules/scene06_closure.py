@@ -1,7 +1,7 @@
 from manim import *
 import numpy as np
 
-from common.palette import (
+from channel.palette import (
     GOLD_LIGHT,
     GOLD_BRIGHT,
     GOLD_DARK,
@@ -11,7 +11,7 @@ from common.palette import (
     STONE_AXIS,
     TEAL,
 )
-from common.latex import mach_math_template
+from channel.latex import mach_math_template
 from episode_05_common import *
 from common.vector_space_gate import play_vector_space_gate
 

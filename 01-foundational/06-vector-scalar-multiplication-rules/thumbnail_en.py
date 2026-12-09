@@ -1,6 +1,6 @@
 from manim import *
 
-from common.thumbnails_scalar import *
+from channel.thumbnails_scalar import *
 
 # ---------------- Quick settings ----------------
 TITLE_LINE1 = "Multiplying Vectors"

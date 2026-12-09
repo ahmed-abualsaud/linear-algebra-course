@@ -18,10 +18,10 @@
 from manim import *
 import numpy as np
 
-from common.palette import (
+from channel.palette import (
     GOLD_BRIGHT, GOLD_LIGHT, GOLD, GOLD_MUTED, STONE_AXIS, COPPER_TERRA, IVORY_WHITE, TEAL,
 )
-from common.latex import mach_math_template
+from channel.latex import mach_math_template
 from common.thumbnails import *
 from common.mobjects.coordinate_systems import MachAxes3D
 from common.mobjects.helicopter import make_helicopter

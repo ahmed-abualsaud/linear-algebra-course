@@ -4,12 +4,12 @@ from common.mobjects.coordinate_systems import (
     MachNumberLine,
 )
 from common.mobjects.tables import MachTable
-from common.palette import (
+from channel.palette import (
     COPPER_TERRA,
     GOLD_LIGHT,
     IVORY_WHITE,
 )
-from common.latex import mach_math_template
+from channel.latex import mach_math_template
 
 
 def play_scene06(scene):

@@ -3,7 +3,7 @@ import numpy as np
 
 from common.mobjects.vectors import MachVector
 from common.mobjects.card import MachCard
-from common.palette import (
+from channel.palette import (
     GOLD_LIGHT,
     GOLD_BRIGHT,
     GOLD_DARK,
@@ -12,7 +12,7 @@ from common.palette import (
     IVORY_WHITE,
 )
 from common.mobjects.coordinate_systems import MachAxes2D
-from common.latex import mach_math_template
+from channel.latex import mach_math_template
 
 
 # ==============================================================

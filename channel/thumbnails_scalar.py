@@ -14,10 +14,10 @@
 from manim import *
 import numpy as np
 
-from common.palette import (
+from channel.palette import (
     GOLD_BRIGHT, GOLD_LIGHT, GOLD, TEAL, STONE_AXIS, COPPER_TERRA, IVORY_WHITE,
 )
-from common.latex import mach_math_template
+from channel.latex import mach_math_template
 from common.thumbnails import *
 from common.thumbnails import _axis_arrow
 from common.thumbnails_basis import lattice, E1, E2

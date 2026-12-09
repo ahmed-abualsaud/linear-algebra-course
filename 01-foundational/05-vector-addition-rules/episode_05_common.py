@@ -4,7 +4,7 @@ import os
 from manim import *
 import numpy as np
 
-from common.palette import (
+from channel.palette import (
     GOLD_LIGHT,
     GOLD_BRIGHT,
     GOLD_MUTED,
@@ -13,7 +13,7 @@ from common.palette import (
     IVORY_WHITE,
     STONE_AXIS,
 )
-from common.latex import mach_math_template
+from channel.latex import mach_math_template
 
 
 def _load_mach_axes():

@@ -1,11 +1,11 @@
 from manim import *
-from common.latex import mach_math_template
+from channel.latex import mach_math_template
 from common.mobjects.coordinate_systems import (
     MachAxes,
     MachNumberLine,
 )
 from common.mobjects.tables import MachTable
-from common.palette import (
+from channel.palette import (
     COPPER_TERRA,
     GOLD_LIGHT,
     IVORY_WHITE,

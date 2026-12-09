@@ -2,7 +2,7 @@ from manim import *
 import os
 import numpy as np
 
-from common.palette import (
+from channel.palette import (
     GOLD,
     GOLD_LIGHT,
     GOLD_BRIGHT,
@@ -11,7 +11,7 @@ from common.palette import (
     IVORY_WHITE,
     STONE_AXIS,
 )
-from common.latex import mach_math_template
+from channel.latex import mach_math_template
 from common.mobjects.helicopter import make_helicopter
 from common.mobjects.time_slider import MachTimeSlider
 from episode_04_common import _ar, _tex, _chip, _hud_fix

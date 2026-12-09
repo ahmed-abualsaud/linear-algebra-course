@@ -1,12 +1,12 @@
 from manim import *
 from common.mobjects.coordinate_systems import MachAxes
-from common.palette import (
+from channel.palette import (
     COPPER_TERRA,
     BRONZE,
     GOLD_LIGHT,
     IVORY_WHITE,
 )
-from common.latex import mach_math_template
+from channel.latex import mach_math_template
 
 
 def play_scene04(scene):

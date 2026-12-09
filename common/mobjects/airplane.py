@@ -15,7 +15,7 @@
 from manim import *
 import numpy as np
 
-from common.palette import COPPER_TERRA, IVORY_WHITE
+from channel.palette import COPPER_TERRA, IVORY_WHITE
 
 
 def _mix(c1, c2, t):

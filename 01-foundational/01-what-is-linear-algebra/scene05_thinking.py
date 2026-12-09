@@ -1,7 +1,7 @@
 from manim import *
 from common.mobjects import mach_stick_figure, thought_bubble
-from common.palette import GOLD_LIGHT, STONE_AXIS, COPPER_TERRA
-from common.latex import mach_math_template
+from channel.palette import GOLD_LIGHT, STONE_AXIS, COPPER_TERRA
+from channel.latex import mach_math_template
 
 
 def play_scene05(scene):

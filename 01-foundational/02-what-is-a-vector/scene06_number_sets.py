@@ -1,6 +1,6 @@
 from manim import *
 import numpy as np
-from common.palette import (
+from channel.palette import (
     GOLD_LIGHT,
     GOLD_BRIGHT,
     STONE_AXIS,
@@ -8,7 +8,7 @@ from common.palette import (
     IVORY_WHITE,
 )
 from common.mobjects.coordinate_systems import MachAxes, MachNumberLine
-from common.latex import mach_math_template
+from channel.latex import mach_math_template
 
 
 def play_scene06(scene):

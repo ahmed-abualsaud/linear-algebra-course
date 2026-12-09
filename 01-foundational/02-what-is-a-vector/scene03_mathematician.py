@@ -1,7 +1,7 @@
 from manim import *
 from common.mobjects import mach_stick_figure, speech_bubble
 from common.mobjects.characters import mach_mathematician
-from common.palette import COPPER_TERRA, GOLD_LIGHT, STONE_AXIS
+from channel.palette import COPPER_TERRA, GOLD_LIGHT, STONE_AXIS
 
 
 def play_scene03(scene):

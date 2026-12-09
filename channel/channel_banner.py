@@ -2,9 +2,9 @@ from manim import *
 
 import numpy as np
 
-from common.latex import mach_math_template
+from channel.latex import mach_math_template
 
-from common.palette import (
+from channel.palette import (
     GOLD,
     GOLD_BRIGHT,
     GOLD_DARK,
