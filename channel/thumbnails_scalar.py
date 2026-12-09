@@ -3,7 +3,7 @@
 وطرفه بيتحرك على الخيط حسب الرقم c:
   c > 0  أزرق (#5BB4FF): نفس الاتجاه (v ثم 2v مط)   |   c = 0  ذهبي: انهيار في نقطة   |   c < 0  بنفسجي (#B58CF0): اتجاه معكوس
 الاستخدام (داخل Scene عادي):
-    from common.thumbnails_scalar import *
+    from channel.thumbnails_scalar import *
     build_scalar_multiplication(self, ltr=False, line1=..., line2=..., badge_text=..., line1_width=..., line2_width=...)
 
 المنطق (نفس نظام الحلقتين 04 و05):
@@ -18,10 +18,10 @@ from channel.palette import (
     GOLD_BRIGHT, GOLD_LIGHT, GOLD, TEAL, STONE_AXIS, COPPER_TERRA, IVORY_WHITE,
 )
 from channel.latex import mach_math_template
-from common.thumbnails import *
-from common.thumbnails import _axis_arrow
-from common.thumbnails_basis import lattice, E1, E2
-from common.thumbnails_addition import small_arrow
+from channel.thumbnails import *
+from channel.thumbnails import _axis_arrow
+from channel.thumbnails_basis import lattice, E1, E2
+from channel.thumbnails_addition import small_arrow
 
 V_VEC = np.array([3.0, 2.0])                  # المتجه v = [3, 2]
 GRID_U = 0.527                                # نفس وحدة شبكة الحلقة 05

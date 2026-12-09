@@ -1,6 +1,6 @@
 """
 أدوات مشتركة لكل thumbnails قناة MACH-MATH.
-الاستخدام:  from common.thumbnails import *
+الاستخدام:  from channel.thumbnails import *
 """
 from manim import *
 import numpy as np

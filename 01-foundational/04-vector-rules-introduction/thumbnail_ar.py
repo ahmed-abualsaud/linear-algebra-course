@@ -1,6 +1,6 @@
 from manim import *
 
-from common.thumbnails_basis import *
+from channel.thumbnails_basis import *
 
 # ---------------- إعدادات سريعة ----------------
 TITLE_LINE1 = "تمهيد لقواعد"

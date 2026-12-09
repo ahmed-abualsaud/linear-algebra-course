@@ -1,7 +1,7 @@
 """
 thumbnails للـ Shorts (رأسي 1080×1920) بنفس هوية الحلقات: شبكة تخفت مع البعد، محاور بسهم في الطرفين، نص ذهبي متدرج.
 الاستخدام:
-    from common.thumbnails_shorts import *
+    from channel.thumbnails_shorts import *
     class Short01(Scene):
         def construct(self):
             build_short_scalar_key(self, badge=..., line1=..., line2=..., cta=...)
@@ -15,7 +15,7 @@ import numpy as np
 try:                                           # المسار الأساسي: common/ ، ولو الملفات عندك جوه channel/ بيشتغل بردو
     from common.palette import GOLD_BRIGHT, GOLD_LIGHT, GOLD, TEAL, STONE_AXIS, COPPER_TERRA, IVORY_WHITE
     from common.latex import mach_math_template
-    from common.thumbnails import solid_text, soft_glow, glow_arrow, glow_dot, stroked, layer, THUMB_BG
+    from channel.thumbnails import solid_text, soft_glow, glow_arrow, glow_dot, stroked, layer, THUMB_BG
 except ImportError:
     from channel.palette import GOLD_BRIGHT, GOLD_LIGHT, GOLD, TEAL, STONE_AXIS, COPPER_TERRA, IVORY_WHITE
     from channel.latex import mach_math_template

@@ -2,7 +2,7 @@
 مشهد "كيف نجمع المتجهات؟" (الحلقة 05): u ثم v رأس لذيل = u+v، [6,2] + [3,4] = [9,6]،
 + خمس أيقونات لقواعد الجمع تحت الرسمة، والمعادلة بالمصفوفات تحت العنوان.
 الاستخدام (داخل Scene عادي):
-    from common.thumbnails_addition import *
+    from channel.thumbnails_addition import *
     build_vector_addition(self, ltr=False, line1=..., line2=..., badge_text=..., line1_width=..., line2_width=...)
 
 المنطق (نفس لغة الحلقة 04):
@@ -19,9 +19,9 @@ from channel.palette import (
     GOLD_BRIGHT, GOLD_LIGHT, GOLD, TEAL, STONE_AXIS, COPPER_TERRA, IVORY_WHITE,
 )
 from channel.latex import mach_math_template
-from common.thumbnails import *
-from common.thumbnails import _axis_arrow
-from common.thumbnails_basis import lattice, E1, E2
+from channel.thumbnails import *
+from channel.thumbnails import _axis_arrow
+from channel.thumbnails_basis import lattice, E1, E2
 
 C_U, C_V, C_SUM = COPPER_TERRA, GOLD_LIGHT, IVORY_WHITE      # u نحاسي، v ذهبي فاتح، u+v عاجي
 U_VEC = np.array([6.0, 2.0])                                  # u = [6, 2]

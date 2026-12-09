@@ -1,7 +1,7 @@
 """
 مشهد "أمثلة لتوضيح المتجهات" (الحلقة 03): رسمة ثلاثية الأبعاد سينمائية + العنوان + القوائم الثلاث.
 الاستخدام (داخل ThreeDScene):
-    from common.thumbnails_3d import *
+    from channel.thumbnails_3d import *
     build_vector_examples(self, ltr=False, line1=..., line2=..., badge_text=..., axis_names=(...),
                           line1_width=..., line2_width=..., room=True)
 
@@ -22,7 +22,7 @@ from channel.palette import (
     GOLD_BRIGHT, GOLD_LIGHT, GOLD, GOLD_MUTED, STONE_AXIS, COPPER_TERRA, IVORY_WHITE, TEAL,
 )
 from channel.latex import mach_math_template
-from common.thumbnails import *
+from channel.thumbnails import *
 from common.mobjects.coordinate_systems import MachAxes3D
 from common.mobjects.helicopter import make_helicopter
 

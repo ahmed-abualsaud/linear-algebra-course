@@ -1,7 +1,7 @@
 """
 مشهد "تمهيد لقواعد المتجهات" (الحلقة 04): المتجه نفسه v بطريقتين = أساس e (3,5) وأساس f (4,1)، + العنوان والمعادلات.
 الاستخدام (داخل Scene عادي):
-    from common.thumbnails_basis import *
+    from channel.thumbnails_basis import *
     build_basis_change(self, ltr=False, line1=..., line2=..., badge_text=..., line1_width=..., line2_width=...)
 
 المنطق:
@@ -19,8 +19,8 @@ from channel.palette import (
     GOLD_BRIGHT, GOLD_LIGHT, GOLD, TEAL, STONE_AXIS, COPPER_TERRA, IVORY_WHITE,
 )
 from channel.latex import mach_math_template
-from common.thumbnails import *
-from common.thumbnails import _axis_arrow
+from channel.thumbnails import *
+from channel.thumbnails import _axis_arrow
 
 F2_COL = "#A8EDE3"                       # تركواز فاتح لـ f2 (يتفرق عن ذهبي v وعن تركواز f1)
 

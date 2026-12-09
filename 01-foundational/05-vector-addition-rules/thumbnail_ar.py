@@ -1,6 +1,6 @@
 from manim import *
 
-from common.thumbnails_addition import *
+from channel.thumbnails_addition import *
 
 # ---------------- إعدادات سريعة ----------------
 TITLE_LINE1 = "كيف"

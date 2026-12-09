@@ -1,6 +1,6 @@
 from manim import *
 
-from common.thumbnails_3d import *
+from channel.thumbnails_3d import *
 
 # ---------------- Quick settings ----------------
 TITLE_LINE1 = "Examples of"

@@ -1,6 +1,6 @@
 from manim import *
 
-from common.thumbnails_addition import *
+from channel.thumbnails_addition import *
 
 # ---------------- Quick settings ----------------
 TITLE_LINE1 = "How Do We Add"

@@ -1,6 +1,6 @@
 from manim import *
 
-from common.thumbnails import *
+from channel.thumbnails import *
 
 # ---------------- Quick settings ----------------
 TITLE_LINE1 = "What is"
