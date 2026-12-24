@@ -161,7 +161,7 @@ def _make_drawing(O, U, accent):
 
 
 def build_short(scene, badge, lines, make, cta=None, accent=COPPER_TERRA, u0=None, grid_step=None, v_bias=0.35):
-    """شورت 01: مفتاح الرقم القياسي على الخيط. lines = [(نص, عرض), ...] ، accent = لون الشارة (زي --accent في make_shorts)."""
+    """شورت 01: مفتاح الرقم القياسي على الخيط. lines = [(نص, عرض), ...] ، accent = لون الشارة (زي --accent في shorts_build)."""
     accent_l = interpolate_color(ManimColor(accent), ManimColor(WHITE), 0.35).to_hex()
     scene.camera.background_color = THUMB_BG
 

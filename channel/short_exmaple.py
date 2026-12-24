@@ -3,7 +3,7 @@
 # # ==============================================================
 # VID=~/Documents/mach-math/linear-algebra-course/01-foundational/06-vector-scalar-multiplication-rules/assets/06-vector-scalar-multiplication-rules.mp4
 # BGM=~/Documents/mach-math/assets/InThisMoment.mp3
-# TOOL=~/Projects/manim/mach-math/linear-algebra-course/channel/make_shorts.py
+# TOOL=~/Projects/manim/mach-math/linear-algebra-course/channel/short_build.py
 
 # # --------------------------------------------------------------
 # # 1. الشورت الأول: المشهد الثاني
@@ -54,11 +54,11 @@
 #   -m "$BGM" --music-start 7 --v-low 0.0 --v-high 0.78
 
 # # --------------------------------------------------------------
-# # 5. الشورت الخامس: المشهد الثامن (تم تعديل البداية لـ 36:34.0 لـ Hook مباشر)
+# # 5. الشورت الخامس: المشهد الثامن (تم تعديل البداية لـ 36:34.5 لـ Hook مباشر)
 # # الفكرة القديمة: لماذا نشترط 1v = v ؟ (معادلة تبدو تافهة لأي شخص)
 # # الفكرة التسويقية: الكارثة اللي هتحصل لو القاعدة التافهة دي مش موجودة!
 # # --------------------------------------------------------------
-# python3 "$TOOL" -i "$VID" -s 36:34.0 -e 37:11.5 -o short_5_balloon_space.mp4 \
+# python3 "$TOOL" -i "$VID" -s 36:34.5 -e 37:11.5 -o short_5_balloon_space.mp4 \
 #   --kicker "الجبر الخطي · سكون الفضاء" \
 #   --title "ماذا لو كان الفضاء ينتفخ لوحده كالبالونة؟ 🎈" \
 #   --accent copper \
@@ -90,3 +90,6 @@
 #   --accent copper \
 #   --outro-sub "الحلقة السادسة · ضرب المتجهات في رقم قياسي" \
 #   -m "$BGM" --music-start 7 --v-low 0.0 --v-high 0.78
+
+
+# PYTHONPATH=. uv run --active manim -s 01-foundational/06-vector-scalar-multiplication-rules/short03_thumbnail_ar.py Short03ThumbnailAR
