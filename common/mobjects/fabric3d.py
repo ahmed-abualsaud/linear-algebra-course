@@ -79,6 +79,10 @@ class MachFabric3D(VGroup):
         gx = np.arange(-nx, nx + 1) * pitch
         gy = np.arange(-ny, ny + 1) * pitch
         gz = (np.array(zs, float) * pitch) if zs is not None else np.arange(-nz, nz + 1) * pitch
+        self._box8 = np.array(
+            [[x, y, z] for x in (-self.hw, self.hw) for y in (-self.hh, self.hh) for z in (float(gz.min()), float(gz.max()))],
+            dtype=float,
+        )
         S, Sz = samples, max(10, samples // 3)
         tx = np.linspace(-self.hw, self.hw, S)
         ty = np.linspace(-self.hh, self.hh, S)
@@ -232,9 +236,11 @@ class MachFabric3D(VGroup):
         nb, fo, w = self.nb, self.fo.get_value(), self.stroke_w
         P = self.warp3(self._all[:, 0], self._all[:, 1], self._all[:, 2])
         d, sx = self._project(P)
-        core = getattr(self, "_core", None)
-        dd = d[core] if core is not None else d
-        lo, hi = float(dd.min()), float(dd.max())
+        if self.cam is None:
+            lo, hi = 0.0, 0.0
+        else:
+            qb = self.cam.project_points(self._box8)
+            lo, hi = float(qb[:, 2].min()), float(qb[:, 2].max())
         t = (d - lo) / max(hi - lo, 1e-6)
         bell = np.exp(-((t - self.focus) / self.spread) ** 2)                  # خافت بعيدًا ← واضح في النص ← خافت قريبًا
         u = np.clip(np.abs(sx) * self.edge_k.get_value() / self.edge_w, 0.0, 1.0)
@@ -388,6 +394,7 @@ class MachWindow(VGroup):
 
 def make_window(**kw):
     return MachWindow(**kw)
+
 
 # ----------------------------------------------------------------
 class LoweredFabric3D(MachFabric3D):
