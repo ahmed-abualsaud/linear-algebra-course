@@ -13,7 +13,7 @@ from channel.palette import (
 )
 from channel.latex import mach_math_template
 from episode_05_common import *
-from common.vector_space_gate import play_vector_space_gate
+from common.mobjects.vector_space_gate import play_vector_space_gate
 
 
 # ==============================================================

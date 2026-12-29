@@ -11,7 +11,7 @@ from channel.palette import (
     STONE_AXIS,
 )
 from channel.latex import mach_math_template
-from common.mobjects.coordinate_systems import MachAxes2D
+from common.geometry import MachAxes2D
 from episode_05_common import *
 
 
