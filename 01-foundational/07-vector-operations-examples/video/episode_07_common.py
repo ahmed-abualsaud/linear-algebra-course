@@ -14,7 +14,7 @@ from channel.palette import (
 from channel.latex import mach_math_template
 from common.mobjects.fabric3d import FabricThread
 from common.mobjects.card import MachCard
-from common.mobjects.coordinate_systems import MachAxes2D
+from common.geometry import MachAxes2D
 
 # ==============================================================
 # الحلقة 07 — الأدوات المشتركة بين كل الفصول

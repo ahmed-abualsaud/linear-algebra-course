@@ -8,7 +8,7 @@ import numpy as np
 from manim import *
 
 from channel.palette import GOLD_LIGHT, GOLD_BRIGHT, IVORY_WHITE, STONE_AXIS
-from common.mobjects.coordinate_systems import MachAxes3D
+from common.geometry import MachAxes3D
 from episode_07_common import _ar, _tex, _hud, BASE_C
 from scene04_four_d import fit_3d_to_region, _screen_vec, _project
 

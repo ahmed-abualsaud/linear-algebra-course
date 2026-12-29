@@ -6,7 +6,7 @@ import numpy as np
 from channel.palette import (
     GOLD_LIGHT, GOLD_BRIGHT, GOLD_MUTED, COPPER_TERRA, IVORY_WHITE, STONE_AXIS, TEAL,
 )
-from common.mobjects.coordinate_systems import MachAxes3D
+from common.geometry import MachAxes3D
 from common.mobjects.helicopter import make_helicopter
 from common.mobjects.time_slider import MachTimeSlider
 from episode_07_common import (
