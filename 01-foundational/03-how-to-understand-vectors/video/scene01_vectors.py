@@ -9,7 +9,7 @@ from channel.palette import (
 )
 from channel.latex import mach_math_template
 from common.mobjects.card import MachCard
-from common.mobjects.vector_space import MachVectorSpace
+from common.geometry import MachVectorSpace
 
 # ==============================================================
 # المشهد الأول (المدة المضبوطة: 29.5 ثانية من 00:00 إلى 00:29.5)

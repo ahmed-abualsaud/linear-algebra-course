@@ -11,7 +11,7 @@ from channel.palette import (
 )
 from channel.latex import mach_math_template
 from common.mobjects.card import MachCard
-from common.mobjects.vectors import MachVector
+from common.geometry import MachVector
 
 
 # ==============================================================

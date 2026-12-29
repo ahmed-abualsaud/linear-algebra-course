@@ -1,7 +1,7 @@
 from manim import *
 import numpy as np
 
-from common.mobjects.vectors import MachVector
+from common.geometry import MachVector
 from common.mobjects.card import MachCard
 from channel.palette import (
     GOLD_LIGHT,
@@ -11,7 +11,7 @@ from channel.palette import (
     COPPER_TERRA,
     IVORY_WHITE,
 )
-from common.mobjects.coordinate_systems import MachAxes2D
+from common.geometry import MachAxes2D
 from channel.latex import mach_math_template
 
 

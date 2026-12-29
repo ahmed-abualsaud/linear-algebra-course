@@ -13,7 +13,7 @@ from channel.palette import (
 from channel.latex import mach_math_template
 from common.mobjects.card import MachCard
 from common.mobjects.characters import mach_mathematician
-from common.mobjects.vector_space import MachVectorSpace
+from common.geometry import MachVectorSpace
 
 
 # ==============================================================

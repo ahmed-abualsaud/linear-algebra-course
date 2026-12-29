@@ -9,8 +9,8 @@ from channel.palette import (
     IVORY_WHITE,
 )
 from common.mobjects.characters import mach_stick_figure
-from common.mobjects.coordinate_systems import MachAxes1D, MachAxes2D, MachAxes3D
-from common.mobjects.vectors import MachVector, MachVector3D
+from common.geometry import MachAxes1D, MachAxes2D, MachAxes3D
+from common.geometry import MachVector, MachVector3D
 from common.mobjects.dialogue import thought_bubble
 
 

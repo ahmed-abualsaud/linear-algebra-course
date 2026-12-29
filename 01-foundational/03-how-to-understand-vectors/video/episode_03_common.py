@@ -9,7 +9,7 @@ from channel.palette import (
     COPPER_TERRA,
     IVORY_WHITE,
 )
-from common.mobjects.coordinate_systems import MachAxes3D
+from common.geometry import MachAxes3D
 from common.mobjects.helicopter import make_helicopter, fly_along_3d
 from common.mobjects.time_slider import MachTimeSlider
 
