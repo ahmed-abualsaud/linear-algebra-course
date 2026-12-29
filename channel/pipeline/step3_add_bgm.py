@@ -5,20 +5,21 @@ import os
 import re
 import shutil
 import sys
+import tempfile
 
 from step1_mux_voice import probe, run
-from step2_concat_episode import concat_episode
+from step2_concat_episode import AUTO, LANGS, concat_episode
 
 # ==============================================================
 # إعدادات افتراضية للموسيقى التصويرية
 # ==============================================================
 DEFAULT_BGM = "InThisMoment.mp3"
-DEFAULT_OUTPUT = "final_episode.mp4"
+DEFAULT_OUTPUT = "final/final_{lang}.mp4"
 
 BGM_FIRST_START = 0.0   # من عند أنهي ثانية تبدأ الموسيقى في أول مرة (مثلاً 7.0)
 BGM_TRIM_END = 0.0      # كام ثانية تتقطع من آخر كل تكرار (0 = كاملة، مثلاً 20.0 لو آخرها واطي جداً)
 
-V_LOW = 0.05            # مستوى الموسيقى وقت الكلام (-22 dB)
+V_LOW = 0.05            # مستوى الموسيقى وقت الكلام (-26 dB)
 V_HIGH = 1.0            # مستوى الموسيقى في الانترو والفواصل والأوترو
 RAMP = 0.8              # مدة التدرج الناعم بين العالي والواطي (ثواني)
 OUT_FADE = 1.8          # مدة اختفاء الموسيقى في آخر الأوترو
@@ -115,17 +116,17 @@ def make_volume_expr(segments, v_low=V_LOW, v_high=V_HIGH, ramp=RAMP, out_fade=O
     return expr
 
 
-def add_bgm(bgm_path, video_path=None, output_path=DEFAULT_OUTPUT,
+def add_bgm(bgm_path, video_path=None, output_path=None,
             bgm_start=BGM_FIRST_START, trim_end=BGM_TRIM_END,
             v_low=V_LOW, v_high=V_HIGH, ramp=RAMP, out_fade=OUT_FADE,
-            gap_min=AUTO_GAP_MIN, keep_temp=False, step2_kwargs=None):
+            gap_min=AUTO_GAP_MIN, keep_temp=False, step2_kwargs=None, lang="ar"):
     """يركّب الموسيقى التصويرية على الفيديو المجمّع، ولو مش موجود يستدعي السكريبت التاني لتوليده."""
     if not os.path.exists(bgm_path):
         print("ملف الموسيقى غير موجود:", bgm_path)
         sys.exit(1)
 
-    tmp_dir = "_tmp_step3"
-    os.makedirs(tmp_dir, exist_ok=True)
+    output_path = output_path or DEFAULT_OUTPUT.format(lang=lang)
+    tmp_dir = tempfile.mkdtemp(prefix=f"_tmp_step3_{lang}_", dir=".")
     os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
 
     try:
@@ -135,6 +136,7 @@ def add_bgm(bgm_path, video_path=None, output_path=DEFAULT_OUTPUT,
             merged_tmp = os.path.join(tmp_dir, "merged_from_step2.mp4")
             kw = dict(step2_kwargs or {})
             kw["output_path"] = merged_tmp
+            kw["lang"] = lang
             video_path, segments = concat_episode(**kw)
         else:
             if not os.path.exists(video_path):
@@ -161,20 +163,18 @@ def add_bgm(bgm_path, video_path=None, output_path=DEFAULT_OUTPUT,
         bgm_wav = build_bgm_track(bgm_path, total_dur, sr, tmp_dir, first_start=bgm_start, trim_end=trim_end)
         vol_expr = make_volume_expr(segments, v_low=v_low, v_high=v_high, ramp=ramp, out_fade=out_fade)
 
-        filter_txt = os.path.join(tmp_dir, "filter.txt")
-        with open(filter_txt, "w") as f:
-            f.write(
-                f"[1:a]volume='{vol_expr}':eval=frame[bgm];"
-                f"[0:a][bgm]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,"
-                f"alimiter=limit=0.89:attack=5:release=50[aout]"
-            )
+        mix = (
+            f"[1:a]volume='{vol_expr}':eval=frame[bgm];"
+            f"[0:a][bgm]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,"
+            f"alimiter=limit=0.89:attack=5:release=50[aout]"
+        )
 
         print("مكساج الموسيقى مع الفيديو...")
         run([
             "ffmpeg", "-y",
             "-i", video_path,
             "-i", bgm_wav,
-            "-filter_complex_script", filter_txt,
+            "-filter_complex", mix,
             "-map", "0:v:0", "-map", "[aout]",
             "-c:v", "copy", "-c:a", "aac", "-b:a", "256k",
             "-shortest", output_path,
@@ -190,7 +190,8 @@ def main():
     ap = argparse.ArgumentParser(description="السكريبت 3: تركيب الموسيقى التصويرية على الفيديو النهائي")
     ap.add_argument("--bgm", "-m", default=DEFAULT_BGM, help="مسار الموسيقى التصويرية")
     ap.add_argument("--video", "-v", default=None, help="مسار الفيديو المجمّع (لو متساب فاضي بيستدعي السكريبت 2)")
-    ap.add_argument("--output", "-o", default=DEFAULT_OUTPUT, help="مسار الفيديو النهائي")
+    ap.add_argument("--output", "-o", default=None, help="مسار الفيديو النهائي")
+    ap.add_argument("--lang", "-l", choices=LANGS, default="ar", help="لغة الحلقة (افتراضي ar)")
     ap.add_argument("--bgm-start", type=float, default=BGM_FIRST_START, help="بداية الموسيقى في أول مرة بالثواني (افتراضي 0)")
     ap.add_argument("--trim-end", type=float, default=BGM_TRIM_END, help="قطع كام ثانية من آخر كل تكرار (0 = كاملة)")
     ap.add_argument("--v-low", type=float, default=V_LOW)
@@ -233,6 +234,7 @@ def main():
         gap_min=args.gap_min,
         keep_temp=args.keep_temp,
         step2_kwargs=step2_kwargs,
+        lang=args.lang,
     )
 
 

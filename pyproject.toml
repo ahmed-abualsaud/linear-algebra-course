@@ -5,7 +5,7 @@ description = "Source code for Mach-Math Linear Algebra visual course"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "manim>=0.21.0",
+    "manim==0.22.1",
     "arabic-reshaper>=3.0.1",
     "python-bidi>=0.6.1",
     "ipython>=9.17.1",

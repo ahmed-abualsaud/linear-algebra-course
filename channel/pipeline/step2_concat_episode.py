@@ -4,6 +4,7 @@ import os
 import re
 import shutil
 import sys
+import tempfile
 
 from step1_mux_voice import detect_speech_bounds, mux_voice, probe, run
 
@@ -15,12 +16,15 @@ DEFAULT_PARTS = []
 # (ب) لو لسه صامتة ومعاها الصوت، سيب DEFAULT_PARTS فاضية وحط الفيديوهات والصوت هنا (أو استخدم الفولدرات):
 DEFAULT_VIDEOS = []
 DEFAULT_AUDIOS = []
-DEFAULT_VIDEOS_DIR = "videos"
-DEFAULT_AUDIOS_DIR = "audio"
+# المسارات بتتحدد من اللغة (--lang)، وكلها نسبةً للفولدر اللي بتشغّل منه (جذر المشروع)
+LANGS = ("ar", "en")
+DEFAULT_VIDEOS_DIR = "videos/{lang}"
+DEFAULT_AUDIOS_DIR = "audio/{lang}"
 
-DEFAULT_INTRO = "intro.mp4"    # أو None لو مفيش
-DEFAULT_OUTRO = "outro.mp4"    # أو None لو مفيش
-DEFAULT_OUTPUT = "episode_merged.mp4"
+DEFAULT_INTRO = "media/brand/intro.mp4"             # الانترو واحد للغتين
+DEFAULT_OUTRO = "media/brand/outro_{lang}.mp4"      # الأوترو متولد من لقطة ختام اللغة
+DEFAULT_OUTPUT = "final/merged_{lang}.mp4"
+AUTO = "auto"                                       # "auto" = المسار الافتراضي، None أو "" = من غير
 DEFAULT_SR = 48000
 
 
@@ -64,15 +68,22 @@ def prepare_bumper(src, dst, ref_info, sr):
 
 
 def concat_episode(parts=None, videos=None, audios=None, videos_dir=None, audios_dir=None,
-                   intro=DEFAULT_INTRO, outro=DEFAULT_OUTRO, output_path=DEFAULT_OUTPUT,
-                   sr=DEFAULT_SR, gain=1.0, keep_temp=False):
+                   intro=AUTO, outro=AUTO, output_path=None,
+                   sr=DEFAULT_SR, gain=1.0, keep_temp=False, lang="ar"):
     """
     يدمج الفصول + الانترو + الأوترو في فيديو واحد.
     لو parts مبعوتة: يستخدمها مباشرة.
     لو مش مبعوتة: يستدعي السكريبت الأول لتركيب الصوت على كل فصل الأول.
     """
-    tmp_dir = "_tmp_step2"
-    os.makedirs(tmp_dir, exist_ok=True)
+    intro = DEFAULT_INTRO if intro == AUTO else intro
+    outro = DEFAULT_OUTRO.format(lang=lang) if outro == AUTO else outro
+    output_path = output_path or DEFAULT_OUTPUT.format(lang=lang)
+    for bumper in (intro, outro):              # بدل ما يطلع الفيديو من غيرهم من غير ما تاخد بالك
+        if bumper and not os.path.exists(bumper):
+            print(f"ملف غير موجود: {bumper}\n(لو مش عايزه ابعت --intro '' أو --outro '')")
+            sys.exit(1)
+
+    tmp_dir = tempfile.mkdtemp(prefix=f"_tmp_step2_{lang}_", dir=".")
     os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
 
     try:
@@ -91,8 +102,8 @@ def concat_episode(parts=None, videos=None, audios=None, videos_dir=None, audios
                 speech_bounds.append((sp_s, sp_e))
         else:
             # اكتشاف الفيديوهات الصامتة وملفات الصوت واستدعاء السكريبت الأول
-            vids = list(videos) if videos else list_sorted_files(videos_dir or DEFAULT_VIDEOS_DIR, (".mp4", ".mov", ".mkv"))
-            auds = list(audios) if audios else list_sorted_files(audios_dir or DEFAULT_AUDIOS_DIR, (".wav", ".mp3", ".m4a", ".aac", ".flac", ".ogg"))
+            vids = list(videos) if videos else list_sorted_files(videos_dir or DEFAULT_VIDEOS_DIR.format(lang=lang), (".mp4", ".mov", ".mkv"))
+            auds = list(audios) if audios else list_sorted_files(audios_dir or DEFAULT_AUDIOS_DIR.format(lang=lang), (".wav", ".mp3", ".m4a", ".aac", ".flac", ".ogg"))
             if not vids or len(vids) != len(auds):
                 print(f"خطأ: لازم تبعت --parts جاهزة، أو فيديوهات ({len(vids)}) مطابقة لعدد ملفات الصوت ({len(auds)})!")
                 sys.exit(1)
@@ -107,8 +118,10 @@ def concat_episode(parts=None, videos=None, audios=None, videos_dir=None, audios
 
         ref_info = probe(voiced_parts[0])
         clips = []
-        has_intro = bool(intro and os.path.exists(intro))
-        has_outro = bool(outro and os.path.exists(outro))
+        has_intro = bool(intro)
+        has_outro = bool(outro)
+        video = next(s for s in ref_info["streams"] if s["codec_type"] == "video")
+        print(f"دقة الحلقة: {video['width']}x{video['height']} @ {video['r_frame_rate']} fps (الانترو والأوترو هيتظبطوا عليها)")
 
         if has_intro:
             print("تجهيز الانترو...")
@@ -173,11 +186,12 @@ def main():
     ap.add_argument("--parts", nargs="*", default=None, help="مسارات فيديوهات الفصول الجاهزة بالصوت")
     ap.add_argument("--videos", nargs="*", default=None, help="مسارات فيديوهات الفصول الصامتة (لو مش باعت --parts)")
     ap.add_argument("--audios", nargs="*", default=None, help="مسارات صوت الفصول (لو مش باعت --parts)")
+    ap.add_argument("--lang", "-l", choices=LANGS, default="ar", help="لغة الحلقة (افتراضي ar)")
     ap.add_argument("--videos-dir", default=None, help="فولدر الفيديوهات الصامتة")
     ap.add_argument("--audios-dir", default=None, help="فولدر ملفات الصوت")
-    ap.add_argument("--intro", default=DEFAULT_INTRO, help="مسار الانترو (حط '' لإلغائه)")
-    ap.add_argument("--outro", default=DEFAULT_OUTRO, help="مسار الأوترو (حط '' لإلغائه)")
-    ap.add_argument("--output", "-o", default=DEFAULT_OUTPUT, help="مسار الفيديو المجمّع الناتج")
+    ap.add_argument("--intro", default=AUTO, help="مسار الانترو (حط '' لإلغائه)")
+    ap.add_argument("--outro", default=AUTO, help="مسار الأوترو (حط '' لإلغائه)")
+    ap.add_argument("--output", "-o", default=None, help="مسار الفيديو المجمّع الناتج")
     ap.add_argument("--sr", type=int, default=DEFAULT_SR)
     ap.add_argument("--gain", type=float, default=1.0)
     ap.add_argument("--keep-temp", action="store_true")
@@ -195,6 +209,7 @@ def main():
         sr=args.sr,
         gain=args.gain,
         keep_temp=args.keep_temp,
+        lang=args.lang,
     )
 
 

@@ -11,15 +11,9 @@ thumbnails للـ Shorts (رأسي 1080×1920) بنفس هوية الحلقات:
 """
 from manim import *
 import numpy as np
-
-try:                                           # المسار الأساسي: common/ ، ولو الملفات عندك جوه channel/ بيشتغل بردو
-    from common.palette import GOLD_BRIGHT, GOLD_LIGHT, GOLD, TEAL, STONE_AXIS, COPPER_TERRA, IVORY_WHITE
-    from common.latex import mach_math_template
-    from channel.thumbnails import solid_text, soft_glow, glow_arrow, glow_dot, stroked, layer, THUMB_BG
-except ImportError:
-    from channel.palette import GOLD_BRIGHT, GOLD_LIGHT, GOLD, TEAL, STONE_AXIS, COPPER_TERRA, IVORY_WHITE
-    from channel.latex import mach_math_template
-    from channel.thumbnails import solid_text, soft_glow, glow_arrow, glow_dot, stroked, layer, THUMB_BG
+from channel.palette import GOLD_BRIGHT, GOLD_LIGHT, GOLD, TEAL, STONE_AXIS, COPPER_TERRA, IVORY_WHITE
+from channel.latex import mach_math_template
+from channel.thumbnails import solid_text, soft_glow, glow_arrow, glow_dot, stroked, layer, THUMB_BG
 
 import os
 import functools

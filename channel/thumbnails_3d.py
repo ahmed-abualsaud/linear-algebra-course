@@ -23,7 +23,7 @@ from channel.palette import (
 )
 from channel.latex import mach_math_template
 from channel.thumbnails import *
-from common.mobjects.coordinate_systems import MachAxes3D
+from common.geometry import MachAxes3D
 from common.mobjects.helicopter import make_helicopter
 
 # نفس الحركة بثلاث قوائم مختلفة (المتر، السنتيمتر، الخشبة مع الزمن)

@@ -1,7 +1,7 @@
 from manim import *
 import numpy as np
 
-from common.identity import FRAME_HALF_W, FRAME_HALF_H, get_mach_frame
+from channel.identity import FRAME_HALF_W, FRAME_HALF_H, get_mach_frame
 
 
 class MachPortal:

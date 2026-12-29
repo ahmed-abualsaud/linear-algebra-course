@@ -12,7 +12,7 @@ from channel.palette import (
     IVORY_WHITE,
 )
 from channel.latex import mach_math_template
-from common.mobjects.vectors import MachVector
+from common.geometry import MachVector
 
 
 def _clip_segment(p, q, box):

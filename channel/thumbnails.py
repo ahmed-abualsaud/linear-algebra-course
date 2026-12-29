@@ -10,7 +10,7 @@ from channel.palette import (
     STONE_AXIS, STONE_DASH, COPPER_TERRA, BRONZE, IVORY_WHITE, LABEL_MUTED, TEAL,
 )
 from channel.latex import mach_math_template
-from common.mobjects.characters import mach_mathematician
+from channel.point import MachPoint
 
 THUMB_BG = "#070503"
 THUMB_FONT = "Cairo"
@@ -28,7 +28,7 @@ GRID_ORIGIN = np.array([-3.45, -1.25, 0.0])  # مساحة ممتازة للرس�
 GRID_ORIGIN_LTR = np.array([2.65, -1.25, 0.0])  # للنسخ LTR: الرسمة في المساحة الفاضية يمين العنوان (بعيدة عنه شوية)
 GRID_STEP = 0.85
 
-CHAR_SCALE = 1.75
+# مكان النقطة (شخصية القناة) الافتراضي
 CHAR_POS = np.array([-4.9, -0.85, 0.0])
 
 # متجها الأساس بعد التحويل (اتجاهات محاور الشبكة المائلة) ووحدة الأساس بعدد خطوات الشبكة
@@ -317,22 +317,16 @@ def title_block(line1, line2, badge_text, cx=TITLE_CX, line1_width=2.6, line2_wi
     return block
 
 
-def mathematician_with_glow(pos=CHAR_POS, scale=CHAR_SCALE, pose="explaining", **kwargs):
-    opts = dict(
-        color=COPPER_TERRA,
-        accent_color=GOLD_LIGHT,
-        pose=pose,
-        scale=scale,
-        blink=False,
-        breathing=False,
-        glasses=True,
-        tie_type="necktie")
-    opts.update(kwargs)
-    char = mach_mathematician(**opts).move_to(pos)
-    glow = soft_glow(np.array(pos) + np.array([0.2, 0.2, 0]), 3.4, COPPER_TERRA, layers=14, peak=0.045)
-    glow.set_z_index(15)
-    char.set_z_index(20)
-    return glow, char
+def point_with_glow(pos=CHAR_POS, radius=0.55, expression="neutral", **kwargs):
+    """
+    النقطة (شخصية القناة) في صورة ثابتة، والتوهج جزء منها.
+    expression: "neutral" / "ask" / "think" / "aha".
+    """
+    point = MachPoint(radius=radius, expression=expression, alive=False, **kwargs)
+    point.shift(np.array(pos, dtype=float) - point.body.get_center())
+    point.redraw()
+    point.set_z_index(20)
+    return point
 
 
 def clip_line(p, q, box):

@@ -1,11 +1,11 @@
 from .card import MachCard
-from .vector_space import MachVectorSpace
-from .vectors import MachVector, MachVector3D
-from common.mobjects.tables import MachTable, MachTableCell
-from .coordinate_systems import MachAxes, MachAxes2D, MachNumberLine
-
-from .characters import mach_stick_figure
 from .dialogue import speech_bubble, thought_bubble
+
+from common.geometry import MachVectorSpace
+from common.geometry import MachVector, MachVector3D
+from common.mobjects.tables import MachTable, MachTableCell
+from common.geometry import MachAxes, MachAxes2D, MachNumberLine
+
 
 
 __all__ = [
@@ -13,7 +13,6 @@ __all__ = [
     "MachVector3D",
     "MachAxes",
     "MachNumberLine",
-    "mach_stick_figure",
     "speech_bubble",
     "thought_bubble",
     "MachTable",

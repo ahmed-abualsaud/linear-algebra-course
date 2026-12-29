@@ -38,8 +38,8 @@ def detect_speech_bounds(media_path, total_dur=None, silence_db=DEFAULT_SILENCE_
         "-af", f"silencedetect=noise={silence_db}dB:d={silence_dur}",
         "-f", "null", "-",
     ])
-    starts = [float(m) for m in re.findall(r"silence_start:\s*([0-9.]+)", err)]
-    ends = [float(m) for m in re.findall(r"silence_end:\s*([0-9.]+)", err)]
+    starts = [float(m) for m in re.findall(r"silence_start:\s*(-?[0-9.]+)", err)]
+    ends = [float(m) for m in re.findall(r"silence_end:\s*(-?[0-9.]+)", err)]
 
     speech_start = 0.0
     if starts and starts[0] <= 0.25 and ends:
