@@ -9,7 +9,7 @@ from channel.palette import (
 )
 from common.mobjects.card import MachCard
 from channel.latex import mach_math_template
-from common.mobjects.vectors import MachVector
+from common.geometry import MachVector
 from common.mobjects.characters import mach_mathematician
 
 

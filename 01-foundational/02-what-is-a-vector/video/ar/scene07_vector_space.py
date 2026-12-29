@@ -15,7 +15,7 @@ from common.mobjects.characters import mach_mathematician
 
 from common.mobjects.card import MachCard
 from channel.latex import mach_math_template
-from common.mobjects.vector_space import MachVectorSpace
+from common.geometry import MachVectorSpace
 
 
 def play_scene07(scene):

@@ -1,7 +1,7 @@
 from manim import *
 
 # استيراد الإنترو والأوترو والفريم
-from common.identity import IntroScene, OutroScene, get_mach_frame
+from channel.identity import IntroScene, OutroScene, get_mach_frame
 
 # استيراد المشاهد مباشرة وبمنتهى النظافة
 from scene01_asking import play_scene01

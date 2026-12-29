@@ -1,6 +1,6 @@
 from manim import *
 from channel.latex import mach_math_template
-from common.mobjects.coordinate_systems import (
+from common.geometry import (
     MachAxes,
     MachNumberLine,
 )

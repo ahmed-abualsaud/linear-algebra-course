@@ -7,7 +7,7 @@ from channel.palette import (
     COPPER_TERRA,
     IVORY_WHITE,
 )
-from common.mobjects.coordinate_systems import MachAxes, MachNumberLine
+from common.geometry import MachAxes, MachNumberLine
 from channel.latex import mach_math_template
 
 
