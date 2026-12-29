@@ -1,0 +1,96 @@
+"""نصوص وتوقيتات الحلقة الأولى بالعربي. عدّل هنا بس.
+التوقيتات متظبطة على التسجيل (episode-01.mp3): كل T_ بالثواني من أول المشهد.
+"""
+
+from common.mobjects.concept import obj, ops
+from shared.lang import Lang, Words
+
+SCRIPT = Lang(
+    rtl=True,
+    scene01=Words(
+        T_ARITHMETIC=6.4, T_CALCULUS=11.3, T_FORGET=16.4, T_ENTRY=18.0, T_OBVIOUS=24.9, T_END=29.8,
+        question="إيه هو الجبر الخطي؟",
+        arithmetic="علم الحساب",
+        calculus="التفاضل والتكامل",
+    ),
+    scene02=Words(
+        T_ANSWER=3.6, T_NUMBERS=5.7, T_OPS=7.9, T_ADD=10.0, T_SUB=14.0, T_OWN=18.1, T_SAME=20.4, T_END=24.3, demo_time=2.2, pace=0.6,
+        question=f"إيه هو {obj('علم الحساب')}؟",
+        first=f"في الحساب بنتعامل مع {obj('الأعداد')}",
+        second=f"وبنطبق عليها {ops('عمليات حسابية')}",
+        names=("جمع", "طرح", "ضرب", "قسمة"),
+        phrases=(
+            f"«بنشتغل على {obj('أرقام')}، {ops('بنجمعها ونطرحها')}»",
+            f"«عندنا {obj('أعداد')}، و{ops('قواعد نحسب بيها')}»",
+            f"«{obj('أعداد')} {ops('بنعمل عليها عمليات')}»",
+        ),
+        numbers="الأعداد",
+        operations="العمليات",
+    ),
+    scene03=Words(
+        T_ASK=1.35, T_THINK=6.9, T_CLEAR=9.3, T_END=13.5,
+        bubble=["طيب إيه هو", "التفاضل والتكامل؟"],
+    ),
+    scene04=Words(
+        T_OBJ=2.0, T_DIFF=6.5, T_INT=9.6, T_SUM=13.2, T_END=14.1, pace=0.6, summary=False,
+        question=f"إيه هو {obj('التفاضل والتكامل')}؟",
+        first=f"أنا فاكر كنت بتعامل مع {obj('الدوال')} (functions)",
+        function=f"الدالة {obj('f')}",
+        second=f"وكنت بطبق عليها عملية اسمها {ops('التفاضل')}",
+        derivative="التفاضل",
+        slope=f"ميل المماس {ops('(المشتقة)')}",
+        third=f"وعملية تانية اسمها {ops('التكامل')}",
+        integral="التكامل",
+        area=f"المساحة المتراكمة {ops('(التكامل)')}",
+        functions="الدوال",
+        operations="العمليات",
+    ),
+    scene05=Words(
+        T_SECOND=1.8, T_SAME=4.4, T_PATTERN=8.2, T_THING=13.5, T_OPS_A=20.1, T_OPS_C=25.2, T_END=31.8,
+        arithmetic="علم الحساب",
+        calculus="التفاضل والتكامل",
+        numbers="الأعداد",
+        functions="الدوال",
+        operations="العمليات",
+        same="الإجابتين فيهم حاجة شبه بعض",
+        thing_head="شيء معين",
+        ops_head="عمليات معينة",
+        list_a=("جمع وطرح", "وضرب وقسمة"),
+        list_c=("التفاضل", "والتكامل"),
+    ),
+    scene06=Words(
+        T_NAMES=1.5, T_THINGS=2.3, T_VISUAL=3.7, T_OPS=5.6, T_ASK=8.6, T_MAYBE=14.4, T_END=21.5, pace=0.5,
+        science="العلم",
+        study="بندرس إيه؟",
+        operations="العمليات",
+        arithmetic="علم الحساب",
+        calculus="التفاضل والتكامل",
+        numbers="الأعداد",
+        functions="الدوال",
+        branch="فرع رياضيات",
+        linear="الجبر الخطي",
+        mark="؟",
+    ),
+    scene07=Words(
+        T_NAME=2.3, T_OPS=10.9, T_SHOW=15.0, T_AI=16.8, T_GFX=18.3, T_SEARCH=19.9, T_NEXT=23.4, T_END=31.2, pace=0.75,
+        linear="الجبر الخطي",
+        mark="؟",
+        i_am=f"أنا {obj('المتجه')}!",
+        name=f"الحاجة دي اسمها {obj('المتجه')}",
+        heading=f"وليه {ops('عمليات')} بنطبقها عليه",
+        add=ops("جمع"),
+        times=ops("ضرب في عدد"),
+        ai=ops("الذكاء الاصطناعي"),
+        graphics=ops("الرسومات ثلاثية الأبعاد"),
+        search=ops("محركات البحث"),
+        words=("سيارة", "طيارة", "قطة"),
+        asked="بِسّة؟",
+        question=f"إيه هو {obj('المتجه')}؟",
+        soon="الحلقة الجاية",
+    ),
+    thumbnail=Words(
+        line1="ما هو", line2="الجبر الخطي؟",
+        badge="الجبر الخطي • الحلقة 01",
+        widths=(2.4, 5.1, 3.5),
+    ),
+)
