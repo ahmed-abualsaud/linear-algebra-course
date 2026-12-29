@@ -1,6 +1,6 @@
 from manim import *
 
-from channel.thumbnails_basis import *
+from thumbnail import *
 
 # ---------------- Quick settings ----------------
 TITLE_LINE1 = "Before You Learn"
