@@ -1,6 +1,6 @@
 from manim import *
 
-from channel.thumbnails_scalar import *
+from channel.thumbnails_crossbow import *
 
 # ---------------- إعدادات سريعة ----------------
 TITLE_LINE1 = "ضرب المتجهات"
